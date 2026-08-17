@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Luma Dental Care</title>
+<meta name="description" content="Dental health guides and insights from Luma Dental Care — oral hygiene tips, treatment explainers, and advice for the whole family.">
+<meta name="keywords" content="dental blog, oral health tips, root canal guide, teeth whitening guide, braces vs aligners, gum disease prevention">
+<link rel="canonical" href="https://www.lumadentalcare.example/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog | Luma Dental Care">
+<meta property="og:description" content="Dental health guides and insights from the Luma Dental Care team.">
+<meta property="og:url" content="https://www.lumadentalcare.example/blog.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog | Luma Dental Care">
+<meta name="twitter:description" content="Dental health guides and insights from the Luma Dental Care team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/brand-logo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lumadentalcare.example/index.html"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.lumadentalcare.example/blog.html"}
+  ]
+}
+</script>
+<style>
+/* -------------------------------------------------------------
+   IN-PAGE BLOG EXPANSION STYLES & IMAGE OPTIMIZATIONS
+   ------------------------------------------------------------- */
+.blog-grid {
+  transition: all 0.4s ease;
+}
+
+.blog-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.blog-thumb img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Expanded Card Mode */
+.blog-card.is-expanded {
+  grid-column: 1 / -1 !important;
+  max-width: 950px;
+  margin: 0 auto;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(50, 20, 90, 0.12);
+  border: 1px solid rgba(107, 70, 193, 0.15);
+  overflow: hidden;
+}
+
+.blog-card.is-expanded .blog-teaser {
+  display: none !important;
+}
+
+.blog-expanded-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.blog-card.is-expanded .blog-expanded-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.blog-expanded-inner {
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.1s;
+  padding: 0;
+}
+
+.blog-card.is-expanded .blog-expanded-inner {
+  opacity: 1;
+  padding: 2.5rem;
+}
+
+.blog-expanded-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-expanded-header .blog-meta {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b46c1;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.blog-expanded-header h2 {
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #1a202c;
+  margin: 0;
+}
+
+.blog-expanded-hero-img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.blog-expanded-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #2d3748;
+}
+
+.blog-expanded-body p {
+  margin-bottom: 1.5rem;
+}
+
+.blog-expanded-body h3, 
+.blog-expanded-body h4 {
+  color: #4c1d95;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.blog-expanded-body ul, 
+.blog-expanded-body ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.blog-expanded-body li {
+  margin-bottom: 0.5rem;
+}
+
+.blog-expanded-actions {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-read-less {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #6b46c1;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(107, 70, 193, 0.25);
+}
+
+.btn-read-less:hover {
+  background-color: #553c9a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(107, 70, 193, 0.35);
+}
+
+.btn-learn-more {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+@media (max-width: 768px) {
+  .blog-card.is-expanded .blog-expanded-inner {
+    padding: 1.5rem 1rem;
+  }
+  
+  .blog-expanded-header h2 {
+    font-size: 1.4rem;
+  }
+  
+  .blog-expanded-hero-img {
+    max-height: 280px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-veil" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+  <a href="index.html" class="brand">
+  <span class="brand-mark">
+    <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+  </span>
+  <span class="brand-text">
+    <span class="brand-name"> Luma<span> Dental</span> Care</span>
+    <span class="brand-tagline">Illuminate Your Smile</span>
+  </span>
+</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-primary btn-sm">Book an Appointment</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary btn-block">Book an Appointment</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <!-- <div class="breadcrumb"><a href="index.html" style="color:inherit">Home</a> / <span>Blog</span></div> -->
+      <h1>Dental Insights &amp; Guides</h1>
+      <p>Practical, expert-reviewed advice on keeping your whole family's smile healthy.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="blog-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search articles..." aria-label="Search blog articles">
+      </div>
+
+      <div class="blog-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="oral-health">Oral Health</button>
+        <button class="filter-btn" data-filter="treatments">Treatments</button>
+        <button class="filter-btn" data-filter="kids">Kids</button>
+      </div>
+
+      <div class="blog-grid stagger">
+
+        <!-- ARTICLE 1 -->
+        <article class="blog-card" data-category="kids" data-title="milk teeth small but essential for a healthy future smile" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=800&auto=format&fit=crop" alt="Child showing healthy primary teeth during a dental checkup" loading="lazy" width="800" height="450"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Kids</span><span class="dot"></span><span class="date">May 18, 2026</span></div>
+              <h3>Milk Teeth: Small But Essential for a Healthy Future Smile</h3>
+              <p>Why "just baby teeth" matter more than you think — for speech, chewing, jaw growth, and space for permanent teeth.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Kids</span><span class="dot">•</span><span class="date">May 18, 2026</span></div>
+                <h2>Milk Teeth: Small But Essential for a Healthy Future Smile</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=800&auto=format&fit=crop" alt="Child showing healthy primary teeth during a dental checkup" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Many parents assume primary teeth (milk teeth) aren't vital because they eventually fall out. However, milk teeth play an indispensable role in a child's overall development and lifelong dental health.</p>
+                <h3>Why Milk Teeth Matter</h3>
+                <ul>
+                  <li><strong>Nutritional Support:</strong> Healthy teeth allow children to chew solid food properly, aiding digestion and overall growth.</li>
+                  <li><strong>Speech Development:</strong> Teeth help position the tongue correctly to pronounce clear sounds and words.</li>
+                  <li><strong>Guiding Permanent Teeth:</strong> Primary teeth maintain appropriate gaps in the jaw bone so adult teeth emerge straight and aligned.</li>
+                  <li><strong>Jaw & Facial Development:</strong> Proper chewing exercises facial muscles and encourages natural jaw bone development.</li>
+                </ul>
+                <p>Early dental visits ensure milk teeth stay cavity-free, preventing premature tooth loss that could lead to misaligned adult teeth.</p>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 2 -->
+        <article class="blog-card" data-category="treatments" data-title="from damage to dazzling fixing chipped or broken teeth the right way" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=700&auto=format&fit=crop" alt="Dental X-ray being reviewed by a dentist" loading="lazy" width="700" height="459"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Treatments</span><span class="dot"></span><span class="date">May 2, 2026</span></div>
+              <h3>From Damage to Dazzling: Fixing Chipped or Broken Teeth the Right Way</h3>
+              <p>What causes a chipped tooth, the different fracture types, and how we restore it — from bonding to root canals.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Treatments</span><span class="dot">•</span><span class="date">May 2, 2026</span></div>
+                <h2>From Damage to Dazzling: Fixing Chipped or Broken Teeth the Right Way</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=700&auto=format&fit=crop" alt="Dental X-ray being reviewed by a dentist" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Accidents happen — whether biting into hard candy or sustaining a sports impact, a chipped or fractured tooth requires swift, specialized care to prevent long-term damage or nerve exposure.</p>
+                <h3>Common Restorative Options</h3>
+                <p>Depending on the depth of the chip or break, our dental specialists employ different restorative treatments:</p>
+                <ul>
+                  <li><strong>Dental Bonding:</strong> Ideal for small chips; natural-looking composite resin is sculpted to match your natural tooth enamel.</li>
+                  <li><strong>Porcelain Veneers:</strong> Best for cosmetic fractures on front teeth, providing a long-lasting aesthetic upgrade.</li>
+                  <li><strong>Crowns:</strong> Covers significant fractures to safeguard the remaining tooth structural integrity.</li>
+                  <li><strong>Root Canal Treatment:</strong> Required if the fracture extends down into the dental pulp, relieving pain and preserving the root.</li>
+                </ul>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 3 -->
+        <article class="blog-card" data-category="treatments" data-title="missing all teeth complete dentures cd regain your confident smile" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=800&auto=format&fit=crop" alt="Senior patient smiling brightly in a clinical consultation room" loading="lazy" width="800" height="450"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Treatments</span><span class="dot"></span><span class="date">Apr 20, 2026</span></div>
+              <h3>Missing All Teeth? Complete Dentures (CD): Regain Your Confident Smile</h3>
+              <p>A guide to conventional, immediate, and implant-supported dentures for a comfortable, natural-looking smile.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Treatments</span><span class="dot">•</span><span class="date">Apr 20, 2026</span></div>
+                <h2>Missing All Teeth? Complete Dentures (CD): Regain Your Confident Smile</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=800&auto=format&fit=crop" alt="Senior patient smiling brightly in a clinical consultation room" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Losing a full arch of teeth impacts confidence, speech clarity, and nutritional intake. Modern Complete Dentures offer lightweight, natural-looking options tailored to fit comfortably.</p>
+                <h3>Types of Complete Dentures</h3>
+                <ul>
+                  <li><strong>Conventional Dentures:</strong> Placed after gum tissue has completely healed following extractions.</li>
+                  <li><strong>Immediate Dentures:</strong> Placed immediately after extraction so you never leave without teeth during the healing phase.</li>
+                  <li><strong>Implant-Supported Dentures:</strong> Anchored into titanium implants for maximum stability and reduced slipping.</li>
+                </ul>
+                <p>Our team ensures custom shades and contours so your new smile looks natural and fits securely.</p>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 4 -->
+        <article class="blog-card" data-category="kids" data-title="neonatal teeth what parents need to know" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=800&auto=format&fit=crop" alt="Newborn baby receiving pediatric wellness assessment" loading="lazy" width="800" height="450"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Kids</span><span class="dot"></span><span class="date">Apr 4, 2026</span></div>
+              <h3>Neonatal Teeth: What Parents Need to Know</h3>
+              <p>Understanding early-erupting teeth in newborns — causes, feeding tips, and when to see a pediatric dentist.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Kids</span><span class="dot">•</span><span class="date">Apr 4, 2026</span></div>
+                <h2>Neonatal Teeth: What Parents Need to Know</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=800&auto=format&fit=crop" alt="Newborn baby receiving pediatric wellness assessment" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Neonatal teeth emerge within the first 30 days after birth. While uncommon, understanding their nature helps parents handle feeding concerns and avoid unnecessary anxiety.</p>
+                <h3>Key Care Guidelines</h3>
+                <p>Neonatal teeth often lack fully developed roots, which can make them loose. A pediatric dentist evaluates whether they require gentle removal to prevent swallowing hazards during feeding or if they can safely remain in place.</p>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+       <!-- ARTICLE 5 -->
+<article class="blog-card" data-category="oral-health" data-title="struggling with speech or feeding it could be tongue tie heres what to do" data-reveal="up">
+  <div class="blog-teaser">
+    <div class="blog-thumb">
+      <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?q=80&w=800&auto=format&fit=crop" alt="Mother gently holding baby during healthcare checkup" loading="lazy" width="800" height="450">
+    </div>
+    <div class="blog-body">
+      <div class="blog-meta"><span>Oral Health</span><span class="dot"></span><span class="date">Mar 22, 2026</span></div>
+      <h3>Struggling with Speech or Feeding? It Could Be Tongue Tie – Here's What to Do</h3>
+      <p>Signs of tongue tie in infants, children, and adults, and the simple treatments that can help.</p>
+      <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="blog-expanded-wrapper" aria-hidden="true">
+    <div class="blog-expanded-inner">
+      <div class="blog-expanded-header">
+        <div class="blog-meta"><span>Oral Health</span><span class="dot">•</span><span class="date">Mar 22, 2026</span></div>
+        <h2>Struggling with Speech or Feeding? It Could Be Tongue Tie – Here's What to Do</h2>
+      </div>
+      <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?q=80&w=800&auto=format&fit=crop" alt="Mother gently holding baby during healthcare checkup" class="blog-expanded-hero-img">
+      
+      <!-- FULL DETAILED CONTENT ADDED HERE -->
+      <div class="blog-expanded-body">
+        <p>A tongue tie, medically known as <strong>ankyloglossia</strong>, is a condition where the thin tissue (lingual frenulum) connecting the tongue to the floor of the mouth is shorter or tighter than usual. This can restrict the tongue’s movement and may sometimes affect feeding, speech, or oral hygiene.</p>
+        
+        <h3>What Are the Signs of Tongue Tie?</h3>
+        <p>Depending on age, some common signs may include:</p>
+        <ul>
+          <li>Difficulty latching or breastfeeding in babies</li>
+          <li>Trouble moving the tongue freely from side to side</li>
+          <li>Difficulty sticking the tongue out past the lower front teeth or lifting it to the roof of the mouth</li>
+          <li>Speech difficulties with certain sounds (such as 't', 'd', 'z', 's', or 'r')</li>
+          <li>Difficulty eating or swallowing certain foods</li>
+          <li>Gaps or discomfort caused by restricted tongue movement</li>
+          <li>Challenges maintaining proper oral hygiene</li>
+        </ul>
+
+        <h3>How Can Tongue Tie Affect Babies?</h3>
+        <p>For newborns and infants, restricted tongue movement can sometimes make breastfeeding difficult. A baby may struggle to latch properly, feed for an unusually long time, or become frustrated during feeding. Parents may also experience discomfort or pain while breastfeeding.</p>
+        <p>However, not every tongue tie requires immediate treatment. An assessment by an appropriately trained dental or medical professional can help determine whether the restriction is actually causing functional problems.</p>
+
+        <h3>Can Tongue Tie Affect Speech?</h3>
+        <p>In some children, restricted tongue movement may contribute to difficulty producing certain phonetic sounds. However, speech problems can have many different causes, so a tongue tie should not automatically be considered the sole reason for a speech delay or articulation difficulty. A proper evaluation by a specialist is important before deciding on treatment.</p>
+
+        <h3>What Treatment Is Available?</h3>
+        <p>Treatment depends on the individual's symptoms, age, and functional needs. If treatment is recommended, a quick and minimally invasive procedure called a <strong>frenotomy</strong> or <strong>frenectomy</strong> (often performed using advanced laser technology) may be considered to release the restrictive tissue.</p>
+        <p>Your dentist or specialist may also recommend appropriate tongue exercises or follow-up myofunctional care when necessary to ensure optimal movement.</p>
+
+        <h3>When Should You See a Specialist?</h3>
+        <p>If your child is experiencing persistent feeding difficulties, restricted tongue movement, or concerns related to speech, it is best to seek a professional evaluation rather than attempting to diagnose tongue tie at home.</p>
+      </div>
+
+      <div class="blog-expanded-actions">
+        <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</article>
+
+        <!-- ARTICLE 6 -->
+        <article class="blog-card" data-category="oral-health" data-title="from panic to peace tackling dental fear the gentle way" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop" alt="Calm patient communicating comfortably with dentist" loading="lazy" width="800" height="450"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Oral Health</span><span class="dot"></span><span class="date">Mar 6, 2026</span></div>
+              <h3>From Panic to Peace: Tackling Dental Fear the Gentle Way</h3>
+              <p>Understanding dental anxiety and the gentle techniques we use to make every visit comfortable.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Oral Health</span><span class="dot">•</span><span class="date">Mar 6, 2026</span></div>
+                <h2>From Panic to Peace: Tackling Dental Fear the Gentle Way</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop" alt="Calm patient communicating comfortably with dentist" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Dental anxiety affects millions of people, causing many to delay essential preventive checkups. At Luma Dental Care, we prioritize gentle techniques and patient comfort.</p>
+                <h3>How We Ensure Comfortable Care</h3>
+                <ul>
+                  <li><strong>Clear Communication:</strong> Step-by-step explanations before starting any treatment.</li>
+                  <li><strong>Sedation Options:</strong> Gentle, monitored sedation tailored to your anxiety levels.</li>
+                  <li><strong>Relaxing Environment:</strong> Noise-canceling options, serene treatment bays, and an unhurried pace.</li>
+                </ul>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 7 -->
+        <article class="blog-card" data-category="kids" data-title="natal teeth in newborns what parents should know" data-reveal="up">
+          <div class="blog-teaser">
+            <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=800&auto=format&fit=crop" alt="Infant undergoing pediatric dental evaluation" loading="lazy" width="800" height="450"></div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>Kids</span><span class="dot"></span><span class="date">Feb 18, 2026</span></div>
+              <h3>Natal Teeth in Newborns: What Parents Should Know</h3>
+              <p>Babies born with teeth already present — what it means, common myths, and how we manage it safely.</p>
+              <button class="link-arrow btn-learn-more">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="blog-expanded-wrapper" aria-hidden="true">
+            <div class="blog-expanded-inner">
+              <div class="blog-expanded-header">
+                <div class="blog-meta"><span>Kids</span><span class="dot">•</span><span class="date">Feb 18, 2026</span></div>
+                <h2>Natal Teeth in Newborns: What Parents Should Know</h2>
+              </div>
+              <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=800&auto=format&fit=crop" alt="Infant undergoing pediatric dental evaluation" class="blog-expanded-hero-img">
+              <div class="blog-expanded-body">
+                <p>Natal teeth are present right at birth. While surprising for parents, they can be safely evaluated and managed with proper pediatric dental care.</p>
+                <h3>Evaluation Steps</h3>
+                <p>We check for mobility, tissue irritation, and feeding comfort to decide whether monitoring or gentle intervention is best for your infant's safety.</p>
+              </div>
+              <div class="blog-expanded-actions">
+                <button class="btn-read-less">Show Less <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="no-results">
+        <p>No articles match your search. Try a different keyword or category.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band" data-reveal="scale">
+        <div class="cta-content">
+          <h2>Have A Question We Didn't Cover?</h2>
+          <p>Book a consultation and ask our specialists directly.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary">Book an Appointment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Luma<span> Dental Care</span></span>
+          <!-- <span class="brand-tagline">Illuminate Your Smile</span> -->
+        </span>
+      </a>
+      <p>Premium, patient-first dentistry combining advanced technology with genuine, unhurried care.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Cosmetic Dentistry</a></li>
+        <li><a href="services.html">Orthodontics</a></li>
+        <li><a href="services.html">Dental Implants</a></li>
+        <li><a href="services.html">Root Canal Treatment</a></li>
+        <li><a href="services.html">Teeth Whitening</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li class="contact-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mogappair East , Chennai 600001</span></li>
+        <li class="contact-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 3a2 2 0 01-.5 2L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012-.5c1 .3 2 .5 3 .6a2 2 0 011.7 2z"/></svg><span>8807415161</span></li>
+        <li class="contact-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg><span>lumadentalcare@gmail.com</span></li>
+      </ul>
+      <div class="info-hours" style="margin-top:18px;border:0;padding-top:0">
+        <div class="footer-hours"><span>Mon – Sat</span><span>10:00AM – 9:00PM</span></div>
+        <div class="footer-hours"><span>Sunday</span><span>Emergency Only</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Luma Dental Care. All rights reserved.</span>
+    <div class="legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="js/script.js"></script>
+
+<!-- BLOG EXPANSION SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const blogCards = document.querySelectorAll('.blog-card');
+
+  function collapseAllCards(exceptCard = null) {
+    blogCards.forEach(card => {
+      if (card !== exceptCard && card.classList.contains('is-expanded')) {
+        card.classList.remove('is-expanded');
+        const wrapper = card.querySelector('.blog-expanded-wrapper');
+        if (wrapper) wrapper.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  blogCards.forEach(card => {
+    const learnMoreBtn = card.querySelector('.btn-learn-more');
+    const readLessBtn = card.querySelector('.btn-read-less');
+    const expandedWrapper = card.querySelector('.blog-expanded-wrapper');
+
+    if (learnMoreBtn) {
+      learnMoreBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        collapseAllCards(card);
+
+        card.classList.add('is-expanded');
+        if (expandedWrapper) expandedWrapper.setAttribute('aria-hidden', 'false');
+
+        setTimeout(() => {
+          const headerOffset = 100;
+          const cardPosition = card.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({
+            top: cardPosition - headerOffset,
+            behavior: 'smooth'
+          });
+        }, 150);
+      });
+    }
+
+    if (readLessBtn) {
+      readLessBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        card.classList.remove('is-expanded');
+        if (expandedWrapper) expandedWrapper.setAttribute('aria-hidden', 'true');
+
+        const headerOffset = 100;
+        const cardPosition = card.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+          top: cardPosition - headerOffset,
+          behavior: 'smooth'
+        });
+      });
+    }
+  });
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => collapseAllCards());
+  });
+});
+</script>
+</body>
+</html>

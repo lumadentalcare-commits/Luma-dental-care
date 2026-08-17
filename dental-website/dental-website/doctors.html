@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Doctors | Luma Dental Care</title>
+<meta name="description" content="Meet the board-certified specialists at Luma Dental Care — experienced dentists across cosmetic, orthodontic, pediatric, and surgical dentistry.">
+<meta name="keywords" content="dental doctors, dentist team, cosmetic dentist, orthodontist, pediatric dentist, oral surgeon">
+<link rel="canonical" href="https://www.lumadentalcare.example/doctors.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/brand-logo.css">
+
+<style>
+/* ============================================================
+   UNIQUE PREMIUM GLASSMORPHISM DOCTORS SECTION
+   ============================================================ */
+
+.doctor-carousel-wrap {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+#doctorsMarquee.doctor-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 10px 0;
+}
+
+#doctorsMarquee.doctor-carousel .doctors-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Unique Modern Card Structure */
+#doctorsMarquee.doctor-carousel .doctor-card {
+  flex: 0 0 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 1px solid rgba(108, 43, 217, 0.12);
+  box-shadow: 0 20px 50px rgba(108, 43, 217, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative Accent Backdrop */
+#doctorsMarquee.doctor-carousel .doctor-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(108, 43, 217, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Photo Wrapper & Frame */
+#doctorsMarquee.doctor-carousel .doctor-photo {
+  width: 100%;
+  height: 380px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f4eefb 0%, #ffffff 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-card:hover .doctor-photo img {
+  transform: scale(1.04);
+}
+
+/* Doctor Meta Info */
+#doctorsMarquee.doctor-carousel .doctor-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.doctor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(108, 43, 217, 0.08);
+  color: #6C2BD9;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-body h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-body .deg {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6C2BD9;
+  line-height: 1.5;
+  background: #f8f5fc;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border-left: 4px solid #6C2BD9;
+  width: fit-content;
+}
+
+/* Social & Actions */
+#doctorsMarquee.doctor-carousel .doctor-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-social a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3ecfc;
+  color: #6C2BD9;
+  transition: all 0.3s ease;
+}
+
+#doctorsMarquee.doctor-carousel .doctor-social a:hover {
+  background: #6C2BD9;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+#doctorsMarquee.doctor-carousel .actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+#doctorsMarquee.doctor-carousel .actions .btn {
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* Controls Header Nav Overlay */
+.carousel-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 0 10px;
+}
+
+.carousel-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(108, 43, 217, 0.15);
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #6C2BD9;
+}
+
+.carousel-arrow:hover {
+  background: #6C2BD9;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(108, 43, 217, 0.25);
+  transform: scale(1.05);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #e2d9f3;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  width: 32px;
+  border-radius: 20px;
+  background: #6C2BD9;
+}
+
+/* ============================================================
+   ULTRA RESPONSIVE MOBILE STYLES
+   ============================================================ */
+
+@media (max-width: 868px) {
+  #doctorsMarquee.doctor-carousel .doctor-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 20px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  #doctorsMarquee.doctor-carousel .doctor-photo {
+    height: 300px;
+    max-width: 280px;
+    margin: 0 auto;
+    border-radius: 18px;
+  }
+
+  .doctor-badge {
+    margin: 0 auto;
+  }
+
+  #doctorsMarquee.doctor-carousel .doctor-body h3 {
+    font-size: 1.5rem;
+  }
+
+  #doctorsMarquee.doctor-carousel .doctor-body .deg {
+    font-size: 0.88rem;
+    margin: 0 auto;
+    padding: 8px 14px;
+  }
+
+  #doctorsMarquee.doctor-carousel .doctor-social {
+    justify-content: center;
+  }
+
+  #doctorsMarquee.doctor-carousel .actions {
+    justify-content: center;
+    width: 100%;
+  }
+
+  #doctorsMarquee.doctor-carousel .actions .btn {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .doctor-carousel-wrap {
+    padding: 0 10px;
+  }
+  
+  #doctorsMarquee.doctor-carousel .doctor-card {
+    padding: 18px;
+  }
+
+  #doctorsMarquee.doctor-carousel .doctor-photo {
+    height: 250px;
+    max-width: 100%;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-veil" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Luma<span> Dental</span> Care</span>
+        <span class="brand-tagline">Illuminate Your Smile</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="doctors.html" class="active">Doctors</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-primary btn-sm">Book an Appointment</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html" class="active">Doctors</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary btn-block">Book an Appointment</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Specialists Behind Every Smile</h1>
+      <p>A certified team combining clinical precision with a genuinely gentle chairside manner.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="doctor-carousel-wrap">
+
+        <div class="doctors-marquee doctor-carousel" id="doctorsMarquee" aria-label="Our doctors">
+          <div class="doctors-track" id="doctorsTrack">
+
+            <!-- Doctor 1 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/kreethipriya.jpeg" alt="Dr. KeerthiPriya" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Dental Specialist</span>
+                <h3>Dr. KeerthiPriya</h3>
+                <div class="deg">BDS, MDS</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/Dr.Karthikeyan(Co-Founder)BDS.,FFA,PGDAC.,MMP.jpeg" alt="Dr. Karthikeyan" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Co-Founder</span>
+                <h3>Dr. Karthikeyan</h3>
+                <div class="deg">BDS, FFA, PGDAC, MMP</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 3 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/Dr.k.Ekambaresware,MDS Pediactric and Preventive Dentistry.jpeg" alt="Dr. K. Ekambaresware" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Pediatric Dentist</span>
+                <h3>Dr. K. Ekambaresware</h3>
+                <div class="deg">BDS , MDS (Pediatric & Preventive Dentistry) </div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 4 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/Dr.neya.a.jpeg" alt="Dr. Neya" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Dental Specialist</span>
+                <h3>Dr. Neya</h3>
+                <div class="deg">BDS, MDS</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 5 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/Dr.priya Ganesan BDS., FMC,D.Acu.jpeg" alt="Dr. Priya Ganesan" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Cosmetic Specialist</span>
+                <h3>Dr. Priya Ganesan</h3>
+                <div class="deg">BDS, FMC, D.Acu</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 6 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/DR.goutham Ranjith Nambiar MDZ(Oral and maxillofacial Surgery).jpeg" alt="Dr. Goutham Ranjith Nambiar" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Oral Surgeon</span>
+                <h3>Dr. Goutham Ranjith Nambiar</h3>
+                <div class="deg">BDS (Oral Surgeon)</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor 7 -->
+            <div class="doctor-card">
+              <div class="doctor-photo">
+                <img src="assets/images/Doctors/Dr.Mahesh Kumar MDS(Orthodontics).jpeg" alt="Dr. Mahesh Kumar" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-badge">Orthodontist</span>
+                <h3>Dr. Mahesh Kumar</h3>
+                <div class="deg">BDS,MDS (Orthodontics)</div>
+                <div class="doctor-social">
+                  <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+                  <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
+                </div>
+                <div class="actions">
+                  <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Controls Below Card -->
+        <div class="carousel-controls-bar">
+          <button class="carousel-arrow prev" id="carouselPrev" aria-label="Previous doctor">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-arrow next" id="carouselNext" aria-label="Next doctor">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+        </span>
+        Luma<span> Dental Care </span>
+      </a>
+      <p>Premium, patient-first dentistry combining advanced technology with genuine, unhurried care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li class="contact-line">Mogappair East, Chennai 600001</li>
+        <li class="contact-line">8807415161</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Luma Dental Care. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+(function () {
+  const track = document.getElementById('doctorsTrack');
+  const dotsWrap = document.getElementById('carouselDots');
+  const prevBtn = document.getElementById('carouselPrev');
+  const nextBtn = document.getElementById('carouselNext');
+
+  if (!track || !dotsWrap || !prevBtn || !nextBtn) return;
+
+  const slides = Array.from(track.children);
+  const total = slides.length;
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function update() {
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function goTo(index) {
+    current = (index + total) % total;
+    update();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+})();
+</script>
+</body>
+</html>

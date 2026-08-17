@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Luma Dental Care</title>
+<meta name="description" content="Explore Luma Dental Care's full range of treatments — general, cosmetic, and pediatric dentistry, orthodontics, implants, root canals, and more.">
+<meta name="keywords" content="dental services, cosmetic dentistry, orthodontics, dental implants, root canal, teeth whitening, gum treatment">
+<link rel="canonical" href="https://www.lumadentalcare.example/services.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Services | Luma Dental Care">
+<meta property="og:description" content="A full range of premium dental treatments, from preventive care to complete smile makeovers.">
+<meta property="og:url" content="https://www.lumadentalcare.example/services.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services | Luma Dental Care">
+<meta name="twitter:description" content="A full range of premium dental treatments, from preventive care to complete smile makeovers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/brand-logo.css">
+
+<style>
+  :root {
+    --purple-main: #7c3aed;
+    --purple-dark: #5b21b6;
+    --purple-light: #f3e8ff;
+    --ink-dark: #111827;
+    --ink-soft: #4b5563;
+    --bg-light: #f9fafb;
+    --white: #ffffff;
+    --border-light: #e5e7eb;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 12px 24px -4px rgba(124, 58, 237, 0.15);
+  }
+
+  body {
+    background-color: var(--bg-light);
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .services-wrapper {
+    padding: 60px 0;
+  }
+
+  .main-service-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    margin-bottom: 50px;
+    overflow: hidden;
+  }
+
+  .main-service-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .main-service-img-wrap {
+    width: 100%;
+    height: 280px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .main-service-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main-service-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .main-service-info h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: var(--ink-dark);
+    margin-bottom: 12px;
+  }
+
+  .treatments-section {
+    padding: 30px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .treatments-section h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: var(--purple-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  /* Marquee Styling */
+  .marquee-container {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+    min-width: 100%;
+    animation: scrollMarquee 30s linear infinite;
+  }
+
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scrollMarquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .treatment-card {
+    background: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    width: 230px;
+    flex-shrink: 0;
+  }
+
+  .treatment-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple-main);
+    box-shadow: var(--shadow-hover);
+    background: var(--white);
+  }
+
+  .treatment-thumb {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+  }
+
+  .treatment-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .treatment-name {
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    text-align: center;
+  }
+
+  /* Interactive Modal Window */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%) scale(0.95);
+    background: var(--white);
+    width: 92%;
+    max-width: 1050px;
+    height: 85vh;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-overlay.active .modal-container {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--ink-dark);
+    z-index: 10;
+  }
+
+  .modal-header-bar {
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #1e1b4b, #311042);
+    color: white;
+  }
+
+  .modal-header-bar h3 {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+  }
+
+  .modal-body-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: calc(100% - 65px);
+    overflow: hidden;
+  }
+
+  .treatment-tabs-sidebar {
+    background: #f8fafc;
+    border-right: 1px solid var(--border-light);
+    overflow-y: auto;
+    padding: 15px 10px;
+  }
+
+  .treatment-tab-item {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .treatment-tab-item:hover {
+    background: #eef2ff;
+    color: var(--purple-main);
+  }
+
+  .treatment-tab-item.active {
+    background: var(--purple-main);
+    color: white;
+    font-weight: 600;
+  }
+
+  .treatment-detail-view {
+    padding: 30px;
+    overflow-y: auto;
+  }
+
+  .detail-hero-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .detail-section {
+    margin-bottom: 18px;
+  }
+
+  .detail-section h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    color: var(--purple-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .detail-section p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* Before & After Card Hover Effect */
+  .ba-card {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+  .ba-card:hover {
+    transform: translateY(-8px) rotateY(4deg) scale(1.02);
+    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2) !important;
+  }
+
+  @media (max-width: 768px) {
+    .modal-body-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: 150px 1fr;
+    }
+    .main-service-header {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-veil" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Luma <span>Dental</span></span>
+        <span class="brand-tagline">Illuminate Your Smile</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-primary btn-sm">Book an Appointment</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary btn-block">Book an Appointment</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Treatments Tailored To Every Smile</h1>
+      <p>From routine prevention to complete smile makeovers — explore the full range of care available at Luma.</p>
+    </div>
+  </section>
+
+  <section class="services-wrapper">
+    <div class="container" id="services-container">
+      <!-- Dynamic Rendering of Services -->
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER SECTION -->
+  <section class="section" style="background: #f3e8ff; padding: 60px 0;">
+    <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+      
+      <div class="section-head" style="text-align: center; margin-bottom: 35px;">
+        <span class="eyebrow" style="color: #7c3aed; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; display: block; margin-bottom: 5px;">Real Results</span>
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; color: #111827; margin: 0 0 10px 0;">See The Difference</h2>
+        <p style="color: #4b5563; font-size: 1rem; margin: 0;">A real transformation from our chair — proof that patient, precise treatment produces results you can see.</p>
+      </div>
+
+      <div class="before-after-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; direction: ltr; perspective: 1000px;">
+        
+        <!-- BEFORE CARD -->
+        <div class="ba-card ba-before" style="position: relative; border-radius: 20px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 30px rgba(20, 10, 40, 0.08); border: 1px solid rgba(124, 58, 237, 0.12);">
+          <div class="ba-media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #f5f2fb; display: flex; align-items: center; justify-content: center;">
+            <span class="ba-badge" style="position: absolute; top: 16px; left: 16px; z-index: 2; padding: 6px 14px; border-radius: 999px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; color: #ffffff; background: rgba(17, 17, 17, 0.85); text-transform: uppercase; letter-spacing: 0.5px;">Before</span>
+            <img src="assets/images/before.jpeg" alt="Patient teeth before treatment" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: rotate(-90deg) scale(1.4); display: block;">
+          </div>
+          <div class="ba-caption" style="padding: 16px; text-align: center;">
+            <span style="display: block; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; color: #17141f;">Before Treatment</span>
+            <small style="display: block; margin-top: 4px; font-size: 12.5px; color: rgba(23, 20, 31, 0.6);">Starting point</small>
+          </div>
+        </div>
+
+        <!-- AFTER CARD -->
+        <div class="ba-card ba-after" style="position: relative; border-radius: 20px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 30px rgba(20, 10, 40, 0.08); border: 1px solid rgba(124, 58, 237, 0.12);">
+          <div class="ba-media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #f5f2fb;">
+            <span class="ba-badge ba-badge-after" style="position: absolute; top: 16px; left: 16px; z-index: 2; padding: 6px 14px; border-radius: 999px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, #7c3aed, #5b21b6); text-transform: uppercase; letter-spacing: 0.5px;">After</span>
+            <img src="assets/images/after.jpeg" alt="Patient teeth after treatment" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center 65%; transform: scale(1.4); display: block;">
+          </div>
+          <div class="ba-caption" style="padding: 16px; text-align: center;">
+            <span style="display: block; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; color: #17141f;">After Treatment</span>
+            <small style="display: block; margin-top: 4px; font-size: 12.5px; color: rgba(23, 20, 31, 0.6);">Result at Luma Dental Care</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="cta-band" style="background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; padding: 40px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div class="cta-content">
+          <h2 style="color:white; margin-bottom: 8px;">Not Sure Which Treatment You Need?</h2>
+          <p style="color: #e9d5ff;">Book a consultation and we'll help you build the right plan for your smile.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn" style="background: white; color: #5b21b6; padding: 12px 24px; border-radius: 8px; font-weight: 600; text-decoration: none;">Book an Appointment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Interactive Multi-Treatment Selection Modal -->
+<div class="modal-overlay" id="treatmentModal" aria-hidden="true">
+  <div class="modal-container">
+    <button class="modal-close-btn" id="modalClose">&times;</button>
+    <div class="modal-header-bar">
+      <h3 id="modalCategoryTitle">Category Treatments</h3>
+    </div>
+    <div class="modal-body-layout">
+      <!-- List of ALL treatments under this main service -->
+      <div class="treatment-tabs-sidebar" id="treatmentTabsList"></div>
+      
+      <!-- Selected treatment details -->
+      <div class="treatment-detail-view">
+        <img id="detailImg" class="detail-hero-img" src="" alt="Treatment image">
+        <h2 id="detailTitle" style="font-family:'Poppins', sans-serif; margin-bottom: 15px; color: var(--ink-dark);"></h2>
+        <div class="detail-section">
+          <h4>Overview</h4>
+          <p id="detailDesc"></p>
+        </div>
+        <div class="detail-section">
+          <h4>Why You May Need This</h4>
+          <p id="detailWhy"></p>
+        </div>
+        <div class="detail-section">
+          <h4>What to Expect</h4>
+          <p id="detailExpect"></p>
+        </div>
+        <div class="detail-section">
+          <h4>Key Benefits</h4>
+          <p id="detailBenefits"></p>
+        </div>
+        <div class="detail-section">
+          <h4>Suitable For</h4>
+          <p id="detailSuitable"></p>
+        </div>
+        <div style="margin-top:25px; padding-top:15px; border-top:1px solid var(--border-light)">
+          <a href="contact.html" style="background: var(--purple-main); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight:600; display:inline-block;">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="assets/images/luma.png" alt="Luma Dental Care Logo">
+        </span>
+        Luma <span>Dental Care </span>
+      </a>
+      <p>Premium, patient-first dentistry combining advanced technology with genuine, unhurried care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li class="contact-line"><span>Mogappair East, Chennai 600001</span></li>
+        <li class="contact-line"><span>8807415161</span></li>
+        <li class="contact-line"><span>lumadentalcare@gmail.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Luma Dental Care. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  // 11 Core Services Data (Smile Makeover removed)
+  const servicesData = [
+    {
+      id: "general-dentistry",
+      title: "1. General Dentistry",
+      description: "Comprehensive everyday dental care focused on maintaining healthy teeth and gums, detecting problems early, and providing comfortable treatment for common dental concerns.",
+      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Routine Dental Check-up",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "A detailed clinical evaluation of your teeth, gums, and oral structures to ensure early detection of decay or structural issues.",
+          why: "Routine check-ups prevent minor issues from turning into painful, high-cost procedures.",
+          expect: "Visual inspection, gum health probing, soft tissue screening, and a discussion of any identified concerns.",
+          benefits: "Early cavity detection, ongoing oral health tracking, personalized maintenance tips.",
+          suitable: "Adults and children recommended every 6 months."
+        },
+        {
+          name: "Digital Dental X-rays",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Low-radiation diagnostic imaging capturing detailed views beneath enamel and beneath the gumline.",
+          why: "Identifies hidden decay between teeth, bone loss, infections, or impacted roots invisible to the naked eye.",
+          expect: "Fast, comfortable placement of a digital sensor with immediate view on a screen.",
+          benefits: "Up to 80% less radiation than film X-rays, instant high-resolution diagnostics.",
+          suitable: "Patients needing initial assessments or targeted evaluations."
+        },
+        {
+          name: "Professional Teeth Cleaning",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Thorough removal of plaque, hardened tartar (calculus), and surface stains.",
+          why: "Home brushing alone cannot remove calcified tartar deposits that harbor damaging bacteria.",
+          expect: "Gentle ultrasonic scaling followed by fine polishing to leave tooth surfaces smooth.",
+          benefits: "Fresher breath, stain reduction, prevention of gingivitis and gum disease.",
+          suitable: "Anyone needing preventive oral maintenance."
+        },
+        {
+          name: "Tooth-Coloured Fillings",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Aesthetic composite resin restorations tailored to match your natural tooth shade precisely.",
+          why: "Restores teeth affected by decay or minor chipping while retaining a seamless, natural look.",
+          expect: "Removal of decayed material, application of bonding agent, layer-by-layer resin placement, and light curing.",
+          benefits: "Metal-free, durable, preserves more natural tooth structure, blend in invisibly.",
+          suitable: "Patients with new cavities or those replacing old silver amalgam fillings."
+        },
+        {
+          name: "Cavity Treatment",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted therapy to clear localized tooth decay and protect remaining healthy enamel.",
+          why: "Prevents bacteria from reaching the tooth pulp, avoiding root canals or tooth loss.",
+          expect: "Gentle numbing, gentle cleaning of decayed regions, followed by a durable restoration.",
+          benefits: "Eliminates discomfort, halts bacterial damage, restores normal tooth shape.",
+          suitable: "Patients experiencing localized tooth decay or early signs of structural breakdown."
+        },
+        {
+          name: "Tooth Sensitivity Management",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Desensitizing therapies and protective varnishes designed to block exposed dentinal tubules.",
+          why: "Relieves sharp discomfort caused by hot, cold, sweet, or acidic foods and drinks.",
+          expect: "Clinical application of fluoride varnish, sealing agents, or custom desensitizing plans.",
+          benefits: "Immediate reduction in nerve sensitivity, painless eating and drinking.",
+          suitable: "Individuals with receding gums or thin enamel suffering from sensitivity."
+        },
+        {
+          name: "Gum Health Evaluation",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Comprehensive measurement of periodontal pockets and assessment of tissue firmness.",
+          why: "Checks for early signs of inflammation (gingivitis) before irreversible bone loss occurs.",
+          expect: "Gentle probing of gum margins, checking for bleeding or tissue detachment.",
+          benefits: "Clear diagnosis of periodontal state, early intervention roadmap.",
+          suitable: "Patients noticing bleeding during brushing or persistent red/swollen gums."
+        },
+        {
+          name: "Oral Health Consultation",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "One-on-one session to address personal concerns, review habits, and craft an individualized dental care plan.",
+          why: "Helps you make confident, informed decisions regarding your complete long-term oral wellness.",
+          expect: "Detailed conversation, review of findings, step-by-step guidance, and Q&A with the clinician.",
+          benefits: "Clarity on personal health needs, transparent treatment planning.",
+          suitable: "New patients or anyone planning major dental work."
+        }
+      ]
+    },
+    {
+      id: "preventive-dentistry",
+      title: "2. Preventive Dentistry",
+      description: "Preventive dentistry focuses on protecting your smile before problems develop through regular examinations, professional care, and personalized prevention strategies.",
+      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Preventive Dental Check-ups",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Structured, routine assessments aimed at catching early wear, enamel breakdown, and soft tissue changes.",
+          why: "Stops active dental issues early before invasive procedures are required.",
+          expect: "Thorough visual check, review of dental history, and customized hygiene recommendations.",
+          benefits: "Maintains optimal oral baseline, saves long-term health costs.",
+          suitable: "Patients of all ages seeking proactive health management."
+        },
+        {
+          name: "Fluoride Treatment",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Application of concentrated mineral varnish to remineralize weakened enamel.",
+          why: "Strengthens enamel against acid attacks from bacteria, food, and drinks.",
+          expect: "Quick painting of varnish onto teeth, taking only minutes.",
+          benefits: "Reverses early demineralization, significantly reduces cavity risk.",
+          suitable: "Children, teens, and adults prone to frequent cavities or enamel erosion."
+        },
+        {
+          name: "Dental Sealants",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Thin protective coatings painted onto the deep grooves of back chewing teeth.",
+          why: "Protects deep fissures where toothbrush bristles cannot reach to clean out bacteria.",
+          expect: "Painless application of liquid sealant, hardened quickly using a curing light.",
+          benefits: "Protects against up to 80% of decay in back molars.",
+          suitable: "Children as permanent molars erupt, or cavity-prone adults."
+        },
+        {
+          name: "Professional Cleaning",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Routine preventive cleaning to remove surface plaque and external stains.",
+          why: "Maintains smooth enamel surfaces that resist bacterial accumulation.",
+          expect: "Gentle scale and polish session with a hygienist.",
+          benefits: "Immediate fresh feeling, protection against gum irritation.",
+          suitable: "All individuals as part of semi-annual care."
+        },
+        {
+          name: "Plaque & Tartar Control",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Specialized hygiene intervention focused on stubborn calculus deposits near the gumline.",
+          why: "Unmanaged tartar causes chronic gum inflammation and bone recession.",
+          expect: "Targeted scaling combined with anti-bacterial rinsing.",
+          benefits: "Stops progression of gingivitis, reduces bad breath.",
+          suitable: "Patients with noticeable calculus buildup."
+        },
+        {
+          name: "Cavity Prevention",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Comprehensive risk profile plan including dietary advice, remineralization, and targeted home-care regimens.",
+          why: "Addresses systemic or lifestyle root causes of high decay rates.",
+          expect: "Saliva assessment, dietary breakdown, and specialized home product prescriptions.",
+          benefits: "Long-term reduction in new cavity formation.",
+          suitable: "High-risk patients, dry mouth sufferers, or those with frequent new decay."
+        },
+        {
+          name: "Oral Cancer Screening",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Systematic examination of tongue, cheeks, floor of mouth, and throat for abnormal tissue changes.",
+          why: "Early detection of oral lesions dramatically improves treatment outcomes.",
+          expect: "Painless visual exam and gentle palpation of neck and oral tissues during regular checkups.",
+          benefits: "Peace of mind, potentially life-saving early detection.",
+          suitable: "Included for all adult check-up visits."
+        },
+        {
+          name: "Personalized Oral Hygiene Guidance",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Hands-on instruction tailored to your unique tooth anatomy, work routine, and dexterity.",
+          why: "Generic brushing techniques miss problem areas unique to your bite.",
+          expect: "Demonstration of customized flossing techniques, interdental brush sizing, and brush selection.",
+          benefits: "Optimizes daily home routine effectiveness.",
+          suitable: "Anyone looking to improve home care habits."
+        }
+      ]
+    },
+    {
+      id: "cosmetic-dentistry",
+      title: "3. Cosmetic Dentistry",
+      description: "Cosmetic dentistry focuses on improving the appearance of your smile while maintaining a natural-looking result that complements your facial features.",
+      image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Porcelain Veneers",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Ultra-thin shells of durable dental porcelain custom-crafted and bonded to the front of teeth.",
+          why: "Corrects severe discoloration, worn enamel, gaps, or minor misalignment permanently.",
+          expect: "Minimal enamel preparation, digital impressions, custom lab crafting, and final bonding.",
+          benefits: "Stain-resistant, natural translucency, long-lasting aesthetic transformation.",
+          suitable: "Patients seeking a complete cosmetic enhancement."
+        },
+        {
+          name: "Composite Veneers",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Direct placement of high-grade composite resin sculpted right onto the tooth surface.",
+          why: "Improves shape, color, and symmetry in a single, cost-effective visit.",
+          expect: "Single-session application, hand-sculpted details, polished finish.",
+          benefits: "Preserves natural enamel, fully repairable, immediate results.",
+          suitable: "Ideal for minor cosmetic changes without extensive lab work."
+        },
+        {
+          name: "Composite Bonding",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted cosmetic application of resin to fix small chips, fractures, or narrow gaps.",
+          why: "Seamlessly repairs minor flaws in front teeth in minutes.",
+          expect: "Tooth preparation, color matching, resin sculpting, curing, and polishing.",
+          benefits: "Fast, non-invasive, preserves full natural tooth underneath.",
+          suitable: "Minor chipped or cracked front teeth."
+        },
+        {
+          name: "Tooth Reshaping",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Subtle polishing and smoothing of irregular or uneven enamel edges.",
+          why: "Removes sharp corners, minor overlaps, or awkward tooth lengths.",
+          expect: "Gentle contouring with fine sanding instruments; painless with no numbing required.",
+          benefits: "Instant improvement in smile harmony, smoother edges.",
+          suitable: "Patients with slight tooth length discrepancies or rough edges."
+        },
+        {
+          name: "Smile Contouring",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Comprehensive adjustments blending enamel reshaping and gum tissue alignment.",
+          why: "Creates balanced symmetry between teeth and gum lines.",
+          expect: "Mapping of smile line, delicate enamel adjustment, and soft tissue smoothing.",
+          benefits: "Highly harmonious, balanced smile appearance.",
+          suitable: "Patients with minor irregularities across multiple front teeth."
+        },
+        {
+          name: "Tooth-Coloured Restorations",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Aesthetic ceramic inlays, onlays, or partial crowns designed to replace visible metal work.",
+          why: "Combines structural strength with natural appearance for back teeth.",
+          expect: "Removal of old metal or decay, impression taking, precise placement of custom tooth-colored pieces.",
+          benefits: "High durability, invisible appearance in normal conversation.",
+          suitable: "Teeth requiring structural repairs that are visible when laughing or yawning."
+        },
+        {
+          name: "Cosmetic Gum Contouring",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Precision reshaping of excessive or uneven gum tissue using advanced soft-tissue laser.",
+          why: "Fixes a 'gummy smile' or uneven gum line hiding short teeth.",
+          expect: "Comfortable numbing followed by laser recontouring with quick healing.",
+          benefits: "Reveals fuller teeth, improves smile proportions immediately.",
+          suitable: "Patients whose gums cover too much of their front teeth."
+        },
+        {
+          name: "Smile Enhancement",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Tailored multi-phase plan pairing whitening, minor bonding, and alignment for a refreshed look.",
+          why: "A comprehensive solution for complex, multi-factor aesthetic desires.",
+          expect: "Consultation, digital design plan, step-by-step phased treatments.",
+          benefits: "Coordinated aesthetic upgrades tailored around personal timeline and goals.",
+          suitable: "Patients preparing for major milestones or wanting overall smile updates."
+        }
+      ]
+    },
+    {
+      id: "orthodontics",
+      title: "4. Orthodontics",
+      description: "Orthodontic treatment helps improve tooth alignment, spacing, crowding, and bite problems while creating a healthier and more confident smile.",
+      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Metal Braces",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Traditional, high-grade stainless steel brackets and archwires engineered for precise tooth movement.",
+          why: "The most reliable method for correcting complex bite issues and severe alignment concerns.",
+          expect: "Bracket bonding, regular wire adjustments every 4–6 weeks, complete alignment trajectory.",
+          benefits: "Extremely reliable, handles all levels of complexity, highly cost-effective.",
+          suitable: "Teens and adults needing comprehensive bite and teeth alignment."
+        },
+        {
+          name: "Ceramic Braces",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Tooth-colored or clear ceramic brackets designed to blend in with your natural tooth color.",
+          why: "Provides full orthodontic correction capability with significantly less visual prominence.",
+          expect: "Same placement procedure as metal braces, using tooth-matched brackets.",
+          benefits: "Discreet appearance, effective power of fixed appliances.",
+          suitable: "Image-conscious adults and older teens."
+        },
+        {
+          name: "Clear Aligners",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Custom-molded transparent plastic trays that progressively move teeth into place.",
+          why: "Nearly invisible aligner system that removes easily for eating, brushing, and flossing.",
+          expect: "3D digital scanning, series of clear trays worn 22 hours per day, changed bi-weekly.",
+          benefits: "No dietary restrictions, easy hygiene, smooth transparent material.",
+          suitable: "Mild-to-moderate alignment issues in adults and young adults."
+        },
+        {
+          name: "Teeth Alignment Treatment",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted movement of misaligned or crooked teeth for functional and aesthetic balance.",
+          why: "Crooked teeth are harder to clean, leading to higher plaque retention and uneven wear.",
+          expect: "Comprehensive diagnostic imaging followed by tailored appliance selection.",
+          benefits: "Easier oral hygiene, even bite force distribution.",
+          suitable: "Anyone experiencing crooked or overlapping teeth."
+        },
+        {
+          name: "Spacing Correction",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted orthodontic closure of unwanted gaps (diastemas) between teeth.",
+          why: "Gaps can cause food impaction, speech difficulties, or aesthetic dissatisfaction.",
+          expect: "Controlled pressure using aligners or braces to gently draw teeth closer together.",
+          benefits: "Eliminates food traps, unifies smile appearance.",
+          suitable: "Patients with visible gaps between front or side teeth."
+        },
+        {
+          name: "Crowding Correction",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Expanding arch width or shifting position to create space for overlapping teeth.",
+          why: "Prevents gum disease risk caused by inaccessible crowded overlapping areas.",
+          expect: "Targeted expansion or interproximal slimming, followed by guided alignment.",
+          benefits: "Significantly reduces decay risk between overlapping teeth.",
+          suitable: "Patients with small jaw arches or overlapping teeth."
+        },
+        {
+          name: "Bite Correction",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Adjustments addressing overbites, underbites, crossbites, or open bites.",
+          why: "Uncorrected bite issues can cause TMJ pain, jaw fatigue, and accelerated enamel wear.",
+          expect: "Use of elastics, specialized archwires, or clear aligner features to harmonize upper and lower jaws.",
+          benefits: "Relieves jaw joint tension, optimizes chewing efficiency.",
+          suitable: "Patients experiencing bite misalignment or jaw discomfort."
+        },
+        {
+          name: "Retainers & Post-Treatment Care",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Custom clear removable or fixed wire retainers fitted after orthodontic treatment finishes.",
+          why: "Teeth naturally tend to shift back toward original positions without retention.",
+          expect: "Final impressions or scans post-braces, followed by retainer fitting and instructions.",
+          benefits: "Locks in aligned smile for a lifetime.",
+          suitable: "Mandatory step for all completing orthodontic care."
+        }
+      ]
+    },
+    {
+      id: "dental-implants",
+      title: "5. Dental Implants",
+      description: "Dental implants provide a stable and natural-looking solution for replacing missing teeth and restoring comfortable chewing and smile function.",
+      image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Single Tooth Implant",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "A titanium post placed directly into the jawbone to replace a single missing tooth root, capped with a crown.",
+          why: "Replaces missing teeth without grinding down adjacent healthy teeth for a bridge.",
+          expect: "Precise placement under local anesthesia, healing period for integration, followed by crown attachment.",
+          benefits: "Feels, functions, and looks identical to a real tooth; prevents bone loss.",
+          suitable: "Patients missing a single tooth with adequate bone density."
+        },
+        {
+          name: "Multiple Dental Implants",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Two or more strategically placed implants supporting multiple connected replacement teeth.",
+          why: "Fills large gaps solidly without relying on surrounding natural teeth.",
+          expect: "Digital 3D implant mapping, targeted placement, healing phase, and custom multi-unit bridge loading.",
+          benefits: "Restores full chewing power, maintains facial structural support.",
+          suitable: "Patients missing several adjacent or distributed teeth."
+        },
+        {
+          name: "Implant-Supported Crown",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "The final ceramic tooth component custom-milled to screw or cement securely onto an integrated implant.",
+          why: "Provides the functional chewing surface and cosmetic finish of your implant.",
+          expect: "Abutment connection, digital shade matching, and final precision fitting.",
+          benefits: "High strength, realistic translucency, stain resistance.",
+          suitable: "Final restoration stage of single-tooth implant therapy."
+        },
+        {
+          name: "Implant-Supported Bridge",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "A durable porcelain bridge anchored permanently to two or more dental implants.",
+          why: "Replaces 3 to 4 missing teeth in a row without needing an implant for every single missing tooth.",
+          expect: "Fitting custom multi-unit bridge onto pre-integrated implant foundations.",
+          benefits: "Cost-effective for multi-tooth loss, extremely sturdy.",
+          suitable: "Patients missing a row of three or more adjacent teeth."
+        },
+        {
+          name: "Full-Arch Implant Restoration",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Replacing an entire top or bottom row of teeth using 4 to 6 strategically angled implants.",
+          why: "Permanent, non-removable alternative to loose full dentures.",
+          expect: "Comprehensive surgical planning, implant placement, and fitting of a fixed full arch prosthesis.",
+          benefits: "No slipping, 100% restored bite capability, preserved facial structure.",
+          suitable: "Patients with severe tooth loss or failing natural teeth."
+        },
+        {
+          name: "Implant-Supported Dentures",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Removable dentures that snap securely onto specialized ball or bar locator attachments on implants.",
+          why: "Elimination of messy adhesives and embarrassing denture slips while remaining easily removable for cleaning.",
+          expect: "Placement of 2–4 mini or standard implants and fitting snap-in housings into a denture.",
+          benefits: "Significantly improved stability over traditional dentures at lower cost.",
+          suitable: "Denture wearers looking for enhanced stability."
+        },
+        {
+          name: "Bone Grafting",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Procedure adding bone mineral material to jaw regions with insufficient volume for implant placement.",
+          why: "Ensures solid, safe foundation required for long-term implant anchorage.",
+          expect: "Placing bone graft material in deficient areas, allowing healing time before or during implant insertion.",
+          benefits: "Enables successful implants even after years of tooth loss.",
+          suitable: "Patients with thin or resorbed jawbone tissue."
+        },
+        {
+          name: "Implant Restoration & Follow-up Care",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Routine hygiene checks, x-rays, and screw tightness evaluations for long-term implant success.",
+          why: "Prevents peri-implantitis (inflammation around implants) and ensures lifelong success.",
+          expect: "Specialized non-scratching implant cleaning, bite checks, and structural stability reviews.",
+          benefits: "Maximizes longevity of your implant investment.",
+          suitable: "All patients with existing dental implants."
+        }
+      ]
+    },
+    {
+      id: "root-canal",
+      title: "6. Root Canal Treatment",
+      description: "Root canal treatment helps treat infection or inflammation inside a tooth while preserving the natural tooth wherever possible.",
+      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Single-Visit Root Canal",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Advanced endodontic procedure completing cleaning, shaping, and sealing of the canal system in one appointment.",
+          why: "Fast relief from severe pain without needing multiple dental appointments.",
+          expect: "Rotary endodontic cleaning, thorough disinfection, and immediate gutta-percha sealing under local anesthesia.",
+          benefits: "Saves time, immediate pain relief, rapid healing start.",
+          suitable: "Cases with accessible, uncomplicated canal systems."
+        },
+        {
+          name: "Multi-Visit Root Canal",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Two-stage therapy using soothing intra-canal medication between appointments to clear severe inflammation.",
+          why: "Required for complex, deeply infected, or abscessed root channels.",
+          expect: "Initial clean and placement of antibacterial dressing, followed 1–2 weeks later by final canal sealing.",
+          benefits: "Thorough bacterial eradication for severe infections.",
+          suitable: "Severe abscesses or complex multi-rooted teeth."
+        },
+        {
+          name: "Front Tooth Root Canal",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Endodontic care performed on single-rooted front incisors or canines.",
+          why: "Saves front teeth traumatized by impact injuries or deep decay.",
+          expect: "Small access hole created behind the tooth, canal cleaned, filled, and sealed discreetly.",
+          benefits: "Preserves natural aesthetics and bite function without extraction.",
+          suitable: "Front teeth with damaged or infected nerves."
+        },
+        {
+          name: "Back Tooth Root Canal",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Careful cleaning and sealing of multi-channel premolars and molars.",
+          why: "Molars bear high chewing forces; preserving the natural root foundation is superior to artificial options.",
+          expect: "Locating all canal branches (up to 4 channels), micro-instrumentation, and full sealing.",
+          benefits: "Maintains natural chewing force capability.",
+          suitable: "Infected or deeply decayed back chewing teeth."
+        },
+        {
+          name: "Re-Root Canal Treatment",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Retreatment of a tooth that failed to heal or developed new infection years after initial root canal.",
+          why: "Gives a valuable tooth a second chance when original fillings break down or hidden canals persist.",
+          expect: "Removal of old filling material, re-cleansing and disinfecting hidden canals, and resealing.",
+          benefits: "Prevents immediate need for extraction and implant placement.",
+          suitable: "Teeth with recurring symptoms following older root canal work."
+        },
+        {
+          name: "Digital Dental Diagnosis",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "High-magnification digital sensors and electronic apex locators mapping root anatomy.",
+          why: "Ensures absolute precision in measuring canal length without guesswork.",
+          expect: "Digital sensor capture and real-time electronic root length readouts.",
+          benefits: "Eliminates pain from over-instrumentation, guarantees complete canal cleaning.",
+          suitable: "All root canal diagnostic procedures."
+        },
+        {
+          name: "Infection Management",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Therapeutic drainage, targeted systemic antibiotics, and anti-inflammatory support for dental swelling.",
+          why: "Controls spreading dental abscesses and stabilizes severe pain prior to or during treatment.",
+          expect: "Clinical relief of pressure, flushing infected areas, and precise medication prescriptions.",
+          benefits: "Rapid relief from throbbing pain and facial swelling.",
+          suitable: "Patients experiencing acute abscess pain or visible swelling."
+        },
+        {
+          name: "Post-Root Canal Crown",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Custom protective full-coverage crown fitted over a root-canal treated tooth.",
+          why: "Teeth lose internal moisture and become brittle after nerve removal; crowns prevent cracking under bite pressure.",
+          expect: "Tooth preparation, core buildup placement, custom impression, and permanent crown bonding.",
+          benefits: "Restores structural strength, guarantees decades of functional use.",
+          suitable: "Recommended for almost all back teeth following root canal treatment."
+        }
+      ]
+    },
+    {
+      id: "crowns-bridges",
+      title: "7. Crowns & Bridges",
+      description: "Crowns and bridges restore damaged, weakened, or missing teeth by improving strength, function, appearance, and overall smile balance.",
+      image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Porcelain Crowns",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "All-ceramic custom tooth caps offering natural translucency matching adjacent enamel.",
+          why: "Restores heavily decayed, fractured, or visually discolored front teeth flawlessly.",
+          expect: "Tooth shaping, precise digital scan, temporary crown, and final placement of porcelain cap.",
+          benefits: "Highest aesthetic fidelity, 100% metal-free, non-allergenic.",
+          suitable: "Highly visible front teeth requiring structural enhancement."
+        },
+        {
+          name: "Zirconia Crowns",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Ultra-strong monolithic ceramic crowns engineered from zirconium oxide.",
+          why: "Combines incredible fracture resistance with pleasing tooth-colored aesthetics.",
+          expect: "Conservative tooth preparation, CAD/CAM computer milling, and high-strength bonding.",
+          benefits: "Virtually indestructible, long-lasting, gentle on opposing teeth.",
+          suitable: "Back molars under heavy bite pressure or patients who grind their teeth."
+        },
+        {
+          name: "Ceramic Crowns",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Biocompatible dental caps formulated for seamless blending and smooth margins.",
+          why: "Eliminates dark gray lines at the gum border typical of older metal-based crowns.",
+          expect: "Comfortable tooth preparation, shade selection, and custom placement.",
+          benefits: "No dark metal edges, durable, biocompatible.",
+          suitable: "Any visible tooth needing structural reinforcement."
+        },
+        {
+          name: "Metal-Ceramic Crowns",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Time-tested crowns featuring a strong metal alloy base coated with tooth-colored porcelain.",
+          why: "Offers proven structural strength at an accessible value point.",
+          expect: "Standard two-visit process with temporary placement and final cementation.",
+          benefits: "Reliable strength, proven long-term clinical track record.",
+          suitable: "Back molars where maximum budget efficiency is desired."
+        },
+        {
+          name: "Single Tooth Crown",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Individual custom restoration protecting a single damaged tooth.",
+          why: "Protects weak teeth from splitting after large fillings or trauma.",
+          expect: "Custom shaping, digital bite balancing, and permanent cementing.",
+          benefits: "Restores normal shape and complete chewing functionality.",
+          suitable: "Teeth with massive fillings, deep cracks, or root canal therapy."
+        },
+        {
+          name: "Fixed Dental Bridges",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Non-removable prosthetic tooth unit anchored securely to neighboring crowned teeth.",
+          why: "Fills the gap left by missing teeth without requiring surgery.",
+          expect: "Preparing adjacent anchor teeth, taking impressions, and cementing the unified bridge structure.",
+          benefits: "Restores full chewing ability, prevents neighboring teeth from drifting.",
+          suitable: "Patients missing 1 or 2 consecutive teeth with strong adjacent healthy teeth."
+        },
+        {
+          name: "Multiple-Tooth Bridges",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Extended bridge restoration replacing several missing teeth across a wider span.",
+          why: "Restores continuous bite surfaces and proper facial profile support.",
+          expect: "Multi-point anchor preparation, structural trial fitting, and final cementation.",
+          benefits: "Stops facial sagging, restores complete bite line.",
+          suitable: "Patients with multiple missing teeth in a row."
+        },
+        {
+          name: "Post-Root Canal Crowns",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Specialized crowns incorporating core reinforcement posts into root-treated teeth.",
+          why: "Rebuilds severely broken-down teeth that have undergone root canal therapy.",
+          expect: "Post placement inside root canal space, core buildup, and crown fitting.",
+          benefits: "Saves heavily destroyed teeth from complete removal.",
+          suitable: "Root canal treated teeth with minimal remaining natural crown structure."
+        }
+      ]
+    },
+    {
+      id: "teeth-whitening",
+      title: "8. Teeth Whitening",
+      description: "Professional teeth whitening helps brighten the smile by reducing common stains and discoloration while taking individual tooth sensitivity into consideration.",
+      image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Professional In-Clinic Whitening",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "High-concentration, light-activated whitening treatment completed safely in our clinical chair.",
+          why: "Dramatically lightens teeth by several shades in just one 60-minute appointment.",
+          expect: "Gum barrier application, clinical whitening gel application, light activation in 15-minute cycles.",
+          benefits: "Immediate results, maximum shade shift, performed safely under dentist supervision.",
+          suitable: "Anyone seeking fast, reliable whitening for upcoming special events."
+        },
+        {
+          name: "Take-Home Whitening Kits",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Custom-fitted clear trays paired with professional-strength whitening gel for convenient home use.",
+          why: "Allows gradual, comfortable whitening in the comfort of your home.",
+          expect: "In-office impressions, custom tray creation, and guidance on gel application for 1–2 weeks.",
+          benefits: "Convenient, low sensitivity risk, reusable trays for future touch-ups.",
+          suitable: "Patients preferring gradual whitening at home."
+        },
+        {
+          name: "Stain Removal",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted air-polishing treatment eliminating tough dark stains from coffee, tea, wine, or tobacco.",
+          why: "Removes stubborn surface deposits that ordinary toothpaste cannot budge.",
+          expect: "Gentle jet stream polish of fine micro-particles clearing dark outer stains.",
+          benefits: "Instantly brightens natural shade without chemical bleaches.",
+          suitable: "Patients with heavy surface staining from food or habits."
+        },
+        {
+          name: "Smile Brightening",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Express touch-up whitening session designed to refresh previously whitened smiles.",
+          why: "Maintains optimal brightness over time against everyday dark beverages.",
+          expect: "Short 30-minute chairside application targeting surface enamel.",
+          benefits: "Quick shade boost, cost-efficient maintenance.",
+          suitable: "Patients who underwent full whitening 6–12 months prior."
+        },
+        {
+          name: "Sensitivity-Conscious Whitening",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Gentle whitening formulas enriched with potassium nitrate and fluoride desensitizers.",
+          why: "Allows individuals with sensitive teeth to whiten without sharp zings or discomfort.",
+          expect: "Pre-whitening desensitizing treatment followed by buffered low-concentration bleaching.",
+          benefits: "Bright smile with zero-to-minimal sensitivity.",
+          suitable: "Patients with mild enamel sensitivity or gum recession."
+        },
+        {
+          name: "Whitening Consultation",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Comprehensive evaluation of enamel, restorations, and stain origin prior to treatment.",
+          why: "Restorations (fillings/crowns) do not bleach; consultation avoids uneven results.",
+          expect: "Enamel check, stain diagnosis, and realistic shade guidance.",
+          benefits: "Avoids unexpected results, ensures choice of correct whitening method.",
+          suitable: "Anyone considering professional teeth whitening."
+        },
+        {
+          name: "Shade Assessment",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Digital spectrophotometer measurement mapping exact baseline tooth colors.",
+          why: "Tracks exact shade progress accurately before and after whitening.",
+          expect: "High-precision digital shade guide comparison under standardized clinical lighting.",
+          benefits: "Clear, measurable proof of shade improvement.",
+          suitable: "Included with all whitening programs."
+        },
+        {
+          name: "Post-Whitening Care",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Protective sealing varnish and diet guidelines ('White Diet') following bleaching.",
+          why: "Teeth remain extra porous for 48 hours post-whitening and absorb stains quickly.",
+          expect: "Varnish coating application and list of stain-free food/beverage alternatives.",
+          benefits: "Locks in bright shade, prolongs whitening longevity.",
+          suitable: "Essential care following all whitening treatments."
+        }
+      ]
+    },
+    {
+      id: "pediatric-dentistry",
+      title: "9. Pediatric Dentistry",
+      description: "Gentle pediatric dental care designed to help children develop healthy teeth, positive dental habits, and confidence during dental visits.",
+      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "First Dental Visit",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "A warm, fun, and non-threatening intro tour of the dental environment for infants and toddlers.",
+          why: "Establishes a dental home early and eliminates fear of dentists before care is needed.",
+          expect: "Playful ride in the chair, count the teeth game, gentle check, and parent guidance.",
+          benefits: "Zero dental anxiety, early habit correction advice.",
+          suitable: "Children around age 1 or when the first tooth erupts."
+        },
+        {
+          name: "Pediatric Dental Check-up",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Routine semi-annual check tailored specifically for developing children's teeth and jaws.",
+          why: "Primary teeth enamel is thinner, allowing cavities to progress quickly.",
+          expect: "Gentle examination, gentle polish, growth milestone evaluation.",
+          benefits: "Early cavity detection, positive reinforcement.",
+          suitable: "All growing children every 6 months."
+        },
+        {
+          name: "Fluoride Application",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Yummy-flavored protective fluoride paint painted onto young enamel.",
+          why: "Reminerals and hardens young primary and newly erupted permanent enamel.",
+          expect: "Quick brush-on application taking less than 2 minutes.",
+          benefits: "Provides strong cavity defense for developing teeth.",
+          suitable: "Children susceptible to early childhood caries."
+        },
+        {
+          name: "Dental Sealants",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Clear or tooth-colored protective grooves painted on back newly erupted permanent molars.",
+          why: "Blocks food and bacteria from settling in deep molar grooves.",
+          expect: "Painless painting and curing of sealant material over deep grooves.",
+          benefits: "Stops 80% of molar cavities in growing children.",
+          suitable: "Children ages 6 to 12 as permanent molars emerge."
+        },
+        {
+          name: "Children's Cavity Treatment",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Gentle removal of decay filled with child-safe tooth-colored materials.",
+          why: "Saves primary teeth so they can hold essential space for underlying permanent teeth.",
+          expect: "Comfortable numbing, tell-show-do approach, fast filling.",
+          benefits: "Eliminates pain, maintains normal chewing and speech development.",
+          suitable: "Children experiencing decay in milk or early permanent teeth."
+        },
+        {
+          name: "Milk Tooth Treatment",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Pulpotomy (baby tooth root care) or pediatric crowns designed for primary teeth.",
+          why: "Premature loss of baby teeth causes severe overcrowding in permanent teeth.",
+          expect: "Removing infected top pulp tissue, soothing medicine placement, stainless steel or tooth-colored cap.",
+          benefits: "Saves the primary tooth until natural loss time.",
+          suitable: "Deeply decayed or painful primary molars."
+        },
+        {
+          name: "Habit & Growth Monitoring",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Evaluation of thumb sucking, tongue thrusting, mouth breathing, and jaw alignment.",
+          why: "Prolonged habits alter palate shape and cause severe bite issues later.",
+          expect: "Non-judgmental assessment and habit breaking guidance or gentle appliances.",
+          benefits: "Prevents complex future orthodontic surgery.",
+          suitable: "Children with persistent thumb sucking or mouth breathing."
+        },
+        {
+          name: "Oral Hygiene Education",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Interactive, fun brushing and flossing instructions designed for young kids.",
+          why: "Builds lifelong healthy oral habits during formative early years.",
+          expect: "Fun brush demonstrations on plush dental puppets.",
+          benefits: "Empowers children to take pride in clean teeth.",
+          suitable: "Children learning to brush independently."
+        },
+        {
+          name: "Preventive Dental Care",
+          image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80",
+          desc: "Combined cleaning, fluoride, and custom mouthguards for active playing kids.",
+          why: "Protects growing teeth against sports injuries and daily decay hazards.",
+          expect: "Custom sports guard impressions and preventative care routines.",
+          benefits: "Total protection for active children's smiles.",
+          suitable: "All kids participating in organized sports or outdoor games."
+        }
+      ]
+    },
+    {
+      id: "oral-surgery",
+      title: "10. Oral Surgery",
+      description: "Oral surgical procedures are carefully planned to address dental conditions that require surgical intervention, with attention to safety, precision, comfort, and recovery.",
+      image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Wisdom Tooth Removal",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Surgical or straightforward extraction of problematic third molars.",
+          why: "Prevents crowding, infection, cysts, and damage to adjacent second molars.",
+          expect: "3D imaging, local anesthesia/sedation, precise removal, and dissolvable sutures.",
+          benefits: "Eliminates chronic rear jaw pain and infection risk.",
+          suitable: "Young adults with impacted or misaligned wisdom teeth."
+        },
+        {
+          name: "Simple Tooth Extraction",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Gentle removal of a visible tooth that cannot be saved by restorative care.",
+          why: "Removes unsalvageable decay or severe structural fracture sources.",
+          expect: "Complete local numbing, gentle loosening, and pain-free removal.",
+          benefits: "Stops spreading infection, prepares area for replacement.",
+          suitable: "Severely broken or non-restorable visible teeth."
+        },
+        {
+          name: "Surgical Tooth Extraction",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Removal of broken teeth broken off at the gumline or beneath bone.",
+          why: "Necessary when standard dental forceps cannot grip the tooth structure.",
+          expect: "Tiny incision in gum tissue, sectioning the root if necessary, followed by sutures.",
+          benefits: "Safe removal of deeply broken roots without bone trauma.",
+          suitable: "Teeth broken below gumline or with curved roots."
+        },
+        {
+          name: "Impacted Tooth Removal",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Surgical release or extraction of teeth trapped entirely inside bone or soft tissue.",
+          why: "Impacted teeth cause intense nerve pressure, infection, and cyst formation.",
+          expect: "3D CBCT scan mapping, careful bone access, tooth removal, and protective dressing.",
+          benefits: "Relieves severe jaw pressure and protects neighboring roots.",
+          suitable: "Patients with trapped canine or wisdom teeth."
+        },
+        {
+          name: "Minor Oral Surgery",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Frenectomy, cyst removal, or soft-tissue surgical adjustments.",
+          why: "Fixes tongue-ties, releases tight lip bands, or removes benign oral lesions.",
+          expect: "Laser or micro-scalpel treatment under local anesthesia with fast recovery.",
+          benefits: "Improves speech, infant feeding, or oral comfort.",
+          suitable: "Patients with tight frenums or small soft-tissue growths."
+        },
+        {
+          name: "Pre-Prosthetic Surgery",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Smooth bone contouring (alveoloplasty) preparing arches for comfortable denture or bridge wear.",
+          why: "Removes sharp bone ridges that cause painful denture pressure spots.",
+          expect: "Reshaping bony ridges smoothly under anesthesia prior to impression taking.",
+          benefits: "Ensures comfortable, pain-free fit for new dentures.",
+          suitable: "Patients preparing for new full or partial dentures."
+        },
+        {
+          name: "Oral Biopsy",
+          image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+          desc: "Sampling small tissue areas of unusual oral patches or persistent sores for lab analysis.",
+          why: "Provides accurate microscopic diagnosis of unexplained oral changes.",
+          expect: "Quick numbing, tiny tissue sample collection, and swift pathology analysis.",
+          benefits: "Definitive medical diagnosis, peace of mind.",
+          suitable: "Patients with non-healing oral ulcers or tissue discolored spots."
+        },
+        {
+          name: "Surgical Dental Consultation",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "In-depth review of 3D digital imaging, medical history, and sedation choices prior to surgery.",
+          why: "Ensures highest patient safety standards and customized comfort plans.",
+          expect: "X-ray review, medical history evaluation, clear step-by-step procedure explanation.",
+          benefits: "Complete safety planning, zero surprise expectations.",
+          suitable: "Anyone scheduled for oral surgical procedures."
+        },
+        {
+          name: "Post-Surgical Follow-up",
+          image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80",
+          desc: "Complimentary check-up visit to evaluate wound healing and suture removal.",
+          why: "Confirms proper tissue recovery and prevents post-operative complications.",
+          expect: "Gentle inspection of surgical site, suture removal if necessary, and diet updates.",
+          benefits: "Ensures smooth, pain-free recovery finish.",
+          suitable: "Included after all surgical appointments."
+        }
+      ]
+    },
+    {
+      id: "gum-treatment",
+      title: "11. Gum Treatment",
+      description: "Healthy gums are essential for strong teeth. Our gum treatments focus on controlling gum disease, improving gum health, and protecting the structures that support your teeth.",
+      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+      treatments: [
+        {
+          name: "Professional Scaling",
+          image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80",
+          desc: "Thorough removal of plaque and tartar deposits above and slightly below the gumline.",
+          why: "Removes bacterial harbors that cause bleeding gums and early gingivitis.",
+          expect: "Ultrasonic water scaling combined with delicate hand scaling.",
+          benefits: "Reverses early gum inflammation, halts bleeding.",
+          suitable: "Patients showing signs of bleeding during brushing."
+        },
+        {
+          name: "Deep Cleaning",
+          image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80",
+          desc: "Therapeutic scaling and root planing below the gumline within deep periodontal pockets.",
+          why: "Clears deep subgingival tartar driving active bone loss.",
+          expect: "Comfortable numbing, deep pocket clearing, and antimicrobial irrigation.",
+          benefits: "Halts progressive bone loss, shrinks swollen gum pockets.",
+          suitable: "Patients diagnosed with active periodontitis."
+        },
+        {
+          name: "Gum Disease Treatment",
+          image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+          desc: "Comprehensive therapeutic protocol managing active bacterial infection of gum tissues.",
+          why: "Untreated gum disease is the leading cause of tooth loss in adults.",
+          expect: "Targeted deep cleaning, localized antibiotic placement, and strict maintenance schedule.",
+          benefits: "Saves loose teeth, stops chronic infections.",
+          suitable: "Patients with chronic bleeding, receding gums, or loose teeth."
+        },
+        {
+          name: "Gingivitis Management",
+          image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted early care program to reverse initial surface gum inflammation completely.",
+          why: "Gingivitis is the only 100% reversible stage of gum disease.",
+          expect: "Professional cleaning paired with therapeutic antimicrobial mouthwashes.",
+          benefits: "Restores firm, healthy pink gums without permanent damage.",
+          suitable: "Patients with swollen, red, or easily bleeding gums."
+        },
+        {
+          name: "Periodontitis Management",
+          image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+          desc: "Long-term control program for advanced gum infection involving supporting jawbone.",
+          why: "Keeps chronic periodontitis stable to avoid tooth mobility and extractions.",
+          expect: "Phased deep treatments, laser decontamination, and frequent 3-month check-ups.",
+          benefits: "Controls chronic infection, preserves natural tooth stability.",
+          suitable: "Patients with moderate-to-severe periodontitis."
+        },
+        {
+          name: "Root Surface Cleaning",
+          image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80",
+          desc: "Smoothing exposed, rough root surfaces so gum tissue can reattach tightly.",
+          why: "Rough root surfaces collect toxic bacterial films that prevent gum reattachment.",
+          expect: "Delicate planar shaping of root surfaces under local anesthesia.",
+          benefits: "Promotes healthy gum reattachment, reduces sensitivity.",
+          suitable: "Patients undergoing periodontal therapy for deep pockets."
+        },
+        {
+          name: "Gum Maintenance Therapy",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+          desc: "Specialized 3 to 4 month interval cleaning visits following periodontal treatment.",
+          why: "Periodontal bacteria recolonize deep pockets within 90 days without maintenance.",
+          expect: "Selective pocket cleaning, irrigation, and pocket depth measurement.",
+          benefits: "Prevents periodontitis relapse.",
+          suitable: "Patients who completed deep cleaning or periodontitis therapy."
+        },
+        {
+          name: "Bleeding Gum Treatment",
+          image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+          desc: "Targeted clinical intervention addressing acute bleeding, bad taste, and gum tenderness.",
+          why: "Healthy gums never bleed during normal brushing or flossing.",
+          expect: "Immediate clinical flush, biofilm removal, and soothing medicated rinses.",
+          benefits: "Fast relief from tender, bleeding gum tissue.",
+          suitable: "Anyone experiencing persistent bleeding during brushing."
+        },
+        {
+          name: "Periodontal Follow-up Care",
+          image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80",
+          desc: "Ongoing monitoring of tissue healing, pocket depth reduction, and bone stability.",
+          why: "Tracks healing success and fine-tunes ongoing care routines.",
+          expect: "Detailed re-charting of pocket depths and tissue firming reviews.",
+          benefits: "Ensures long-term success of gum health treatments.",
+          suitable: "All patients completing periodontal therapy."
+        }
+      ]
+    }
+  ];
+
+  let currentServiceIndex = 0;
+
+  function renderServices() {
+    const container = document.getElementById('services-container');
+    container.innerHTML = '';
+
+    servicesData.forEach((service, serviceIndex) => {
+      const serviceCard = document.createElement('div');
+      serviceCard.className = 'main-service-card';
+      serviceCard.id = service.id;
+
+      let treatmentsHTML = '';
+      service.treatments.forEach((treatment, treatmentIndex) => {
+        treatmentsHTML += `
+          <div class="treatment-card" onclick="openMultiTreatmentModal(${serviceIndex}, ${treatmentIndex})">
+            <div class="treatment-thumb">
+              <img src="${treatment.image}" alt="${treatment.name}" loading="lazy">
+            </div>
+            <div class="treatment-name">${treatment.name}</div>
+          </div>
+        `;
+      });
+
+      // Duplicate cards to guarantee seamless infinite CSS marquee scrolling
+      const doubledTreatmentsHTML = treatmentsHTML + treatmentsHTML;
+
+      serviceCard.innerHTML = `
+        <div class="main-service-header">
+          <div class="main-service-img-wrap">
+            <img src="${service.image}" alt="${service.title}" loading="lazy">
+          </div>
+          <div class="main-service-info">
+            <h2>${service.title}</h2>
+            <p>${service.description}</p>
+          </div>
+        </div>
+        <div class="treatments-section">
+          <h3>Treatment Options</h3>
+          <div class="marquee-container">
+            <div class="marquee-track">
+              ${doubledTreatmentsHTML}
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(serviceCard);
+    });
+  }
+
+  function openMultiTreatmentModal(serviceIndex, selectedTreatmentIndex) {
+    currentServiceIndex = serviceIndex;
+    const service = servicesData[serviceIndex];
+
+    document.getElementById('modalCategoryTitle').textContent = service.title + " Options";
+
+    const sidebar = document.getElementById('treatmentTabsList');
+    sidebar.innerHTML = '';
+
+    service.treatments.forEach((item, idx) => {
+      const tab = document.createElement('div');
+      tab.className = `treatment-tab-item ${idx === selectedTreatmentIndex ? 'active' : ''}`;
+      tab.textContent = item.name;
+      tab.onclick = () => selectTreatmentInModal(idx);
+      sidebar.appendChild(tab);
+    });
+
+    selectTreatmentInModal(selectedTreatmentIndex);
+    document.getElementById('treatmentModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function selectTreatmentInModal(treatmentIndex) {
+    const service = servicesData[currentServiceIndex];
+    const treatment = service.treatments[treatmentIndex];
+
+    const tabs = document.querySelectorAll('.treatment-tab-item');
+    tabs.forEach((tab, i) => {
+      if(i === treatmentIndex) tab.classList.add('active');
+      else tab.classList.remove('active');
+    });
+
+    document.getElementById('detailImg').src = treatment.image;
+    document.getElementById('detailTitle').textContent = treatment.name;
+    document.getElementById('detailDesc').textContent = treatment.desc;
+    document.getElementById('detailWhy').textContent = treatment.why;
+    document.getElementById('detailExpect').textContent = treatment.expect;
+    document.getElementById('detailBenefits').textContent = treatment.benefits;
+    document.getElementById('detailSuitable').textContent = treatment.suitable;
+  }
+
+  document.getElementById('modalClose').addEventListener('click', () => {
+    document.getElementById('treatmentModal').classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  document.getElementById('treatmentModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('treatmentModal')) {
+      document.getElementById('treatmentModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', renderServices);
+</script>
+
+<script src="js/script.js"></script>
+</body>
+</html>
